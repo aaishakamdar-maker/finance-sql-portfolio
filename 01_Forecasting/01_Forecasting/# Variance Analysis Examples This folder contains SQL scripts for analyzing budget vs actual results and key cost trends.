@@ -1,0 +1,9 @@
+-- Budget vs Actual variance analysis
+SELECT
+    month,
+    SUM(actual_amount) AS actual,
+    SUM(budget_amount) AS budget,
+    SUM(actual_amount) - SUM(budget_amount) AS variance
+FROM financials
+GROUP BY month
+ORDER BY month;
