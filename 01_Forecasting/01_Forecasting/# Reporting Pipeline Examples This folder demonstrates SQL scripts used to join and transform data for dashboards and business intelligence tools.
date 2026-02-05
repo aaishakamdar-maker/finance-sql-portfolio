@@ -1,0 +1,9 @@
+-- Join multiple tables for dashboard example
+SELECT
+    f.customer_id,
+    c.customer_name,
+    SUM(f.revenue) AS total_revenue,
+    SUM(f.expense) AS total_expense
+FROM finance_transactions f
+JOIN customers c ON f.customer_id = c.customer_id
+GROUP BY f.customer_id, c.customer_name;
